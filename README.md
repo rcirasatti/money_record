@@ -1,17 +1,36 @@
-# money_record
+# Money Record
 
-A new Flutter project.
+Aplikasi mobile **pencatatan keuangan pribadi** (pemasukan dan pengeluaran) yang dibangun dengan **Flutter** dan state management **GetX**, terhubung ke REST API backend.
 
-## Getting Started
+## Fitur
 
-This project is a starting point for a Flutter application.
+- Registrasi dan login pengguna (sesi disimpan dengan `shared_preferences`).
+- Beranda berisi ringkasan dan grafik keuangan.
+- Tambah, lihat detail, ubah, dan hapus catatan transaksi.
+- Riwayat transaksi serta halaman pemasukan/pengeluaran, lengkap dengan pencarian.
 
-A few resources to get you started if this is your first Flutter project:
+## Struktur Kode
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```
+lib/
+├── config/          # konfigurasi API, warna, aset, format, sesi
+├── data/
+│   ├── model/       # model User dan History
+│   └── source/      # pemanggilan REST API
+└── presentation/
+    ├── controller/  # controller GetX
+    └── page/        # halaman auth, home, dan history
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-"# money_record" 
+## Tech Stack
+
+Flutter · Dart · GetX · http · shared_preferences · intl · d_chart
+
+## Menjalankan Proyek
+
+```bash
+flutter pub get
+flutter run
+```
+
+Atur alamat backend API pada `lib/config/api.dart` (`baseUrl`) sebelum menjalankan aplikasi.
